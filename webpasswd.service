@@ -17,7 +17,7 @@ Group=root
 
 # Path to the binary.
 ExecStart=/usr/local/bin/webpasswd \
-    -addr :8080 \
+    -addr 127.0.0.1:8080 \
     -x-forwarded-for true
 
 Restart=on-failure
