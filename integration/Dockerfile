@@ -52,9 +52,10 @@ RUN useradd -m webtest && echo 'webtest:OldPass1234!' | chpasswd
 COPY --from=builder /webpasswd /usr/local/bin/webpasswd
 COPY pam.d/webpasswd /etc/pam.d/webpasswd
 
-# Install and enable the systemd unit exactly as shipped in the repository.
+# Install and enable the systemd unit, listening on all container interfaces.
 COPY webpasswd.service /etc/systemd/system/webpasswd.service
-RUN mkdir -p /etc/systemd/system/multi-user.target.wants \
+RUN sed -i 's/-addr 127\.0\.0\.1:8080/-addr 0.0.0.0:8080/' /etc/systemd/system/webpasswd.service \
+    && mkdir -p /etc/systemd/system/multi-user.target.wants \
     && ln -sf /etc/systemd/system/webpasswd.service \
               /etc/systemd/system/multi-user.target.wants/webpasswd.service
 
