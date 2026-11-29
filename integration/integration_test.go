@@ -17,6 +17,7 @@ import (
 	"net/http"
 	"net/url"
 	"os/exec"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -54,9 +55,11 @@ func TestPasswordChangeRequiresCorrectCurrentPassword(t *testing.T) {
 	// context is the repository root one level up.
 	// ----------------------------------------------------------------
 	t.Log("Building Docker image (may take a few minutes on first run)…")
+	version := strings.TrimPrefix(runtime.Version(), "go")
 	mustRun(t, "docker", "build",
 		"-f", "Dockerfile",
 		"-t", imageName,
+		"--build-arg", "GO_VERSION="+version,
 		"..",
 	)
 
