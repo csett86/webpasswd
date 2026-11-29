@@ -102,7 +102,7 @@ The shipped `pam.d/webpasswd` file is also suitable for Apache's
 `AuthPAMService webpasswd` setting.
 
 Run webpasswd on a local-only address and trust the proxy headers. If you use
-the provided systemd unit, change `ExecStart` to add `-x-forwarded-for true`:
+the provided systemd unit, this is already in place:
 
 ```ini
 ExecStart=/usr/local/bin/webpasswd \
