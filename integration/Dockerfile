@@ -2,7 +2,8 @@
 # Stage 1 – build the webpasswd binary inside a Go toolchain image so
 # that the correct glibc version and CGO PAM bindings are guaranteed.
 # -----------------------------------------------------------------------
-FROM golang:1.27-trixie AS builder
+ARG GO_VERSION
+FROM golang:${GO_VERSION}-trixie AS builder
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         libpam0g-dev \
